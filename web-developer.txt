@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Thought - Journey Board</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        /* Header Section */
+        .page-header {
+            background: #0d47a1;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .state-indicator {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .journey-title {
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            flex: 1;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 100%;
+            padding: 0;
+        }
+
+        /* Journey Board Header */
+        .journey-header {
+            background: white;
+            padding: 30px 40px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: #0d47a1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0d47a1;
+        }
+
+        .logo-text span {
+            font-weight: 400;
+        }
+
+        .journey-nav {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .journey-badge {
+            background: #0d47a1;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #e3f2fd;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0d47a1;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .icon-btn:hover {
+            background: #0d47a1;
+            color: white;
+        }
+
+        /* Description Section */
+        .description-section {
+            background: white;
+            padding: 30px 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .description-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .description-text {
+            color: #666;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Assets Grid */
+        .assets-container {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+        }
+
+        .asset-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .asset-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            border-color: #0d47a1;
+        }
+
+        .asset-header {
+            background: #1a1a1a;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .asset-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .info-icon {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a1a;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .asset-body {
+            padding: 25px;
+        }
+
+        .asset-description {
+            margin-bottom: 20px;
+        }
+
+        .description-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .description-content {
+            color: #666;
+            line-height: 1.6;
+            font-size: 14px;
+            white-space: pre-line;
+        }
+
+        /* Asset Content Area */
+        .asset-content-area {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            min-height: 200px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .content-preview {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .content-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .content-preview iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+
+        .placeholder-content {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+        }
+
+        /* Thread Builder Styles */
+        .thread-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .section-header {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .section-toggle {
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .section-header.collapsed .section-toggle {
+            transform: rotate(-90deg);
+        }
+
+        .section-content {
+            margin-top: 15px;
+        }
+
+        .thread-input-group {
+            margin-bottom: 15px;
+        }
+
+        .thread-input-group label {
+            display: block;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        .thread-input-group input,
+        .thread-input-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .thread-input-group input:focus,
+        .thread-input-group textarea:focus {
+            outline: none;
+            border-color: #0d47a1;
+        }
+
+        .thread-input-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .btn-thread {
+            padding: 8px 20px;
+            background: #0d47a1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-thread:hover {
+            background: #1565c0;
+        }
+
+        /* Article Editor */
+        .article-editor {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .editor-toolbar {
+            display: flex;
+            gap: 15px;
+            padding: 10px 15px;
+            background: #fafafa;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .editor-content {
+            min-height: 200px;
+            padding: 20px;
+            background: white;
+        }
+
+        .editor-content [contenteditable] {
+            outline: none;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        /* External Link Display */
+        .external-link-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .external-link-card a {
+            color: #0d47a1;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #e3f2fd;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .external-link-card a:hover {
+            background: #0d47a1;
+            color: white;
+        }
+
+        /* Floating Action Buttons */
+        .floating-actions {
+            position: fixed;
+            right: 40px;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .fab {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #0d47a1;
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .fab:hover {
+            background: #1565c0;
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .assets-container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .page-header,
+            .journey-header,
+            .description-section {
+                padding: 20px;
+            }
+
+            .floating-actions {
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="state-indicator">State: <span id="stateNumber">1</span></div>
+        <div class="journey-title">Journey board collapsed</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Journey Header -->
+        <div class="journey-header">
+            <div class="logo-section">
+                <div class="logo-icon">DT</div>
+                <div class="logo-text">DEEP <span>THOUGHT</span></div>
+            </div>
+            <div class="journey-nav">
+                <div class="journey-badge" id="taskTitle">Loading...</div>
+            </div>
+            <div class="action-icons">
+                <button class="icon-btn" title="Help">?</button>
+                <button class="icon-btn" title="Notifications">🔔</button>
+                <button class="icon-btn" title="Settings">⚙</button>
+                <button class="icon-btn" title="More">⋮</button>
+            </div>
+        </div>
+
+        <!-- Description Section -->
+        <div class="description-section">
+            <div class="description-title" id="taskTitleFull">Loading task...</div>
+            <div class="description-text" id="taskDescription">Loading description...</div>
+        </div>
+
+        <!-- Assets Container -->
+        <div class="assets-container" id="assetsContainer">
+            <div class="loading">Loading task data...</div>
+        </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <button class="fab" title="Help">?</button>
+        <button class="fab" title="Submit">📤</button>
+        <button class="fab" title="Save">💾</button>
+    </div>
+
+    <script>
+        // ACTUAL JSON DATA FROM THE DOCUMENT
+        const projectData = {
+            "_id": {
+                "$oid": "63b64dc9e3b230ebb60a495d"
+            },
+            "_key": "topic:2085",
+            "category": "Course",
+            "commitment": "4 hours",
+            "commitment_type": "custom",
+            "deadline": "",
+            "description": "<p>Have you ever thought, Pareto's Law can be applied to cooking? Your thinking starts when you start thinking beyond your thinking.</p>\n<p>Let's prepare Sandwiches, we will use Pareto's Law. That's an 80-20 approach.<br>80% of the time in researching, and planning and 20% of the time in implementation.</p>\n<p>So for preparing sandwiches, we need vegetables, bread, cheese, butter and much more. So initially we collect all the stuff and then chop the vegetables, grate the cheese, and make a mash of potato. So this all comes in 80% and then comes 20% where we will roast the bread, spread the sauce, place the mash put some cheese, and heat it for a while and our sandwich is ready.</p>\n<p>Similarly while creating any functionality 80% of the time is spent on consequences that might appear, some parameters we have to take care of, the scope of the variable, and some dependent functions, and then 20% comes from implementation.</p>\n<p>Let's start thinking together, and search for how you can get the essence of project management.</p>",
+            "faqs": [],
+            "globalTags": [],
+            "isActive": true,
+            "learning_outcomes": [
+                "Bare minimum knowledge of project management",
+                "4SA Concept",
+                "Would be able to handle any project efficiently"
+            ],
+            "pre_requisites": [
+                "An open mind to learn any concept",
+                "Thought of Unlearning and Relearning "
+            ],
+            "project_image": "https://bs-uploads.toptal.io/blackfish-uploads/components/seo/content/og_image_file/og_image/1114276/0413_What_is_a_Technical_Project_Manager_Luke_Social-21e35c2d76465934c0f844c396db762a.png",
+            "short_description": "You can learn project management by applying the simple methods of project management. How you can apply project management in each and every step of your deliverables? Let's figure it out together",
+            "slug": "2085/technical-project-management",
+            "status": "published",
+            "tasks": [
+                {
+                    "task_id": 18882,
+                    "task_title": "Explore the world of management",
+                    "task_description": "As a project manager, you play an important role in leading a project through initiation, planning, execution, monitoring, controlling and completion. How? Do you want to manage each and every step of your life?",
+                    "status": "notworkyet",
+                    "assets": [
+                        {
+                            "asset_id": 18883,
+                            "asset_title": "Technical Project Management",
+                            "asset_description": "Story of Alignment\r\nScope of Agility\r\nSpecific Accountable \r\nStaggering Approach\r\n\r\n",
+                            "asset_content": " https://www.youtube.com/embed/TiMRwri1xJ8",
+                            "asset_type": "display_asset",
+                            "asset_content_type": "video"
+                        },
+                        {
+                            "asset_id": 18884,
+                            "asset_title": "Threadbuild",
+                            "asset_description": "Watch the video and thread build, and jot out key threads while watching that video.",
+                            "asset_content": " ",
+                            "asset_type": "input_asset",
+                            "asset_content_type": "threadbuilder"
+                        },
+                        {
+                            "asset_id": 18885,
+                            "asset_title": "Structure you pointers ",
+                            "asset_description": "Write a 400-500 word article, from your thread. Publish your understanding, and showcase your learning to the entire world.",
+                            "asset_content": " ",
+                            "asset_type": "input_asset",
+                            "asset_content_type": "article"
+                        },
+                        {
+                            "asset_id": 18886,
+                            "asset_title": "4SA Method",
+                            "asset_description": "To explore more read more",
+                            "asset_content": " https://dtthon.deepthought.education/sharer?id=01aa3cff-db8e-8d9d-afc0-1671715937878",
+                            "asset_type": "display_asset",
+                            "asset_content_type": "article"
+                        }
+                    ]
+                }
+            ],
+            "tid": 2085,
+            "timestamp": 1672891849700,
+            "title": "Technical Project Management",
+            "type": "project",
+            "uid": 100,
+            "viewcount": 0,
+            "publishedAt": 1672893847792
+        };
+
+        // Current task index (default to first task)
+        let currentTaskIndex = 0;
+
+        // Function to render task data
+        function renderTask(taskIndex = 0) {
+            if (!projectData.tasks || projectData.tasks.length === 0) {
+                document.getElementById('assetsContainer').innerHTML = 
+                    '<div class="loading">No tasks available</div>';
+                return;
+            }
+
+            const task = projectData.tasks[taskIndex];
+            currentTaskIndex = taskIndex;
+
+            // Update header information
+            document.getElementById('stateNumber').textContent = (taskIndex + 1);
+            document.getElementById('taskTitle').textContent = task.task_title || 'Task';
+            document.getElementById('taskTitleFull').textContent = task.task_title || 'Task Title';
+            document.getElementById('taskDescription').textContent = task.task_description || 'No description available';
+
+            // Render assets
+            const assetsContainer = document.getElementById('assetsContainer');
+            assetsContainer.innerHTML = '';
+
+            if (!task.assets || task.assets.length === 0) {
+                assetsContainer.innerHTML = '<div class="loading">No assets found for this task</div>';
+                return;
+            }
+
+            task.assets.forEach(asset => {
+                const assetCard = createAssetCard(asset);
+                assetsContainer.appendChild(assetCard);
+            });
+        }
+
+        // Create asset card
+        function createAssetCard(asset) {
+            const card = document.createElement('div');
+            card.className = 'asset-card';
+            card.setAttribute('data-asset-id', asset.asset_id);
+
+            card.innerHTML = `
+                <div class="asset-header">
+                    <div class="asset-title">${asset.asset_title || 'Untitled Asset'}</div>
+                    <div class="info-icon">ℹ</div>
+                </div>
+                <div class="asset-body">
+                    <div class="asset-description">
+                        <div class="description-label">Description:</div>
+                        <div class="description-content">${asset.asset_description || 'No description available'}</div>
+                    </div>
+                    ${renderAssetContent(asset)}
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Render asset content based on type
+        function renderAssetContent(asset) {
+            const contentType = asset.asset_content_type || 'text';
+            const assetType = asset.asset_type || 'display_asset';
+            const content = (asset.asset_content || '').trim();
+
+            // Display Asset Types
+            if (assetType === 'display_asset') {
+                if (contentType === 'video') {
+                    return `
+                        <div class="asset-content-area">
+                            <div class="content-preview">
+                                ${content ? 
+                                    `<iframe src="${content}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>` :
+                                    '<div class="placeholder-content">No video URL provided</div>'
+                                }
+                            </div>
+                        </div>
+                    `;
+                } else if (contentType === 'article') {
+                    return `
+                        <div class="asset-content-area">
+                            <div class="external-link-card">
+                                ${content ? 
+                                    `<a href="${content}" target="_blank" rel="noopener noreferrer">
+                                        📄 Open Article
+                                        <span style="font-size: 12px;">↗</span>
+                                    </a>` :
+                                    '<div class="placeholder-content">No article link provided</div>'
+                                }
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            // Input Asset Types
+            if (assetType === 'input_asset') {
+                if (contentType === 'threadbuilder') {
+                    return `
+                        <div class="thread-section">
+                            <div class="section-header" onclick="toggleSection(this)">
+                                <span class="section-toggle">▼</span>
+                                Thread A
+                            </div>
+                            <div class="section-content">
+                                <div class="thread-input-group">
+                                    <label>Sub Thread 1</label>
+                                    <input type="text" placeholder="Enter Text Here">
+                                </div>
+                                <div class="thread-input-group">
+                                    <label>Sub Interpretation 1</label>
+                                    <input type="text" placeholder="Enter Text Here">
+                                </div>
+                                <button class="btn-thread" onclick="addSubThread(this)">+ Sub-thread</button>
+                                <div class="thread-input-group" style="margin-top: 20px;">
+                                    <label>Summary for Thread A</label>
+                                    <textarea placeholder="Enter Text Here"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="thread-section">
+                            <div class="section-header" onclick="toggleSection(this)">
+                                <span class="section-toggle">▼</span>
+                                Thread B
+                            </div>
+                            <div class="section-content">
+                                <div class="thread-input-group">
+                                    <label>Sub Thread 1</label>
+                                    <input type="text" placeholder="Enter Text Here">
+                                </div>
+                                <div class="thread-input-group">
+                                    <label>Sub Interpretation 1</label>
+                                    <input type="text" placeholder="Enter Text Here">
+                                </div>
+                                <button class="btn-thread" onclick="addSubThread(this)">+ Sub-thread</button>
+                                <div class="thread-input-group" style="margin-top: 20px;">
+                                    <label>Summary for Thread B</label>
+                                    <textarea placeholder="Enter Text Here"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (contentType === 'article') {
+                    return `
+                        <div class="asset-content-area">
+                            <div class="article-editor">
+                                <div class="editor-toolbar">
+                                    <span>File</span>
+                                    <span>Edit</span>
+                                    <span>View</span>
+                                    <span>Insert</span>
+                                    <span>Format</span>
+                                    <span>Tools</span>
+                                    <span>Table</span>
+                                    <span>Help</span>
+                                </div>
+                                <div class="editor-content">
+                                    <div contenteditable="true">
+                                        Start writing your 400-500 word article here...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            // Default fallback
+            return `
+                <div class="asset-content-area">
+                    <div class="placeholder-content">
+                        ${content || 'No content available'}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Toggle section expand/collapse
+        function toggleSection(headerElement) {
+            headerElement.classList.toggle('collapsed');
+            const content = headerElement.nextElementSibling;
+            if (content) {
+                content.style.display = content.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+
+        // Add sub-thread dynamically
+        function addSubThread(buttonElement) {
+            const sectionContent = buttonElement.closest('.section-content');
+            const threadCount = sectionContent.querySelectorAll('.thread-input-group').length - 1; // Exclude summary
+            
+            const newThreadHTML = `
+                <div class="thread-input-group">
+                    <label>Sub Thread ${Math.floor(threadCount / 2) + 1}</label>
+                    <input type="text" placeholder="Enter Text Here">
+                </div>
+                <div class="thread-input-group">
+                    <label>Sub Interpretation ${Math.floor(threadCount / 2) + 1}</label>
+                    <input type="text" placeholder="Enter Text Here">
+                </div>
+            `;
+            
+            buttonElement.insertAdjacentHTML('beforebegin', newThreadHTML);
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            renderTask(0);
+        };
+
+        // Function to load different task
+        function loadTask(taskIndex) {
+            renderTask(taskIndex);
+        }
+
+        // Function to load from external JSON
+        function loadFromJSON(jsonData) {
+            Object.assign(projectData, jsonData);
+            renderTask(0);
+        }
+    </script>
+</body>
+</html>
